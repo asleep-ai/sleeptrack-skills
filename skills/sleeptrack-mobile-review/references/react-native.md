@@ -2,13 +2,17 @@
 
 Use the public [2.1.0 integration guide](https://github.com/asleep-ai/asleep-sdk-react-native/blob/9e43702518e8e1e6f87cfc8ff589bdac476502c0/docs/INTEGRATION.md) as a versioned example for service-based tracking. Check the actual package before applying these rules. Follow the Android and iOS guides for the targeted builds.
 
+## Audit the wrapper itself
+
+Compare native obligations with exports, listener registration, promise settlement, event delivery, state changes and cleanup on each OS. Trace rejected, ignored and late calls. A resolved promise may only acknowledge dispatch. Check whether app code can observe actual start, terminal failure and close. Record independently what the wrapper enforces, what its guide claims and what the native version does. The same package version can cover different source revisions or app patches.
+
 ## Resolve the boundary
 
 - Record the JS package and lockfile, Expo config plugins or bare projects, patches, generated native configuration, native dependencies and JS update runtime. Compare the [published requirements](https://github.com/asleep-ai/asleep-sdk-react-native/blob/9e43702518e8e1e6f87cfc8ff589bdac476502c0/README.md#requirements) to the build. For example, the published 2.1.0 matrix lists Android 3.3.1 and iOS 3.3.3. Unless overridden, that Android dependency predates the active restore fixes in 3.3.2 and callback fixes in 3.3.3.
 - Trace each operation from screen or bootstrap through store, wrapper, native export, SDK and event back to UI. Check that the shipped binary exports every method used. A JS update cannot add a missing native method. If native changes are required, identify the smallest binary change and compatibility check.
 - Check listener ownership. A mounted `useAsleep()` or explicit `Asleep.initialize()` with matching cleanup should cover the required lifetime. Importing the module alone is insufficient. Look for duplicate subscriptions on remount, lost events with no screen mounted and stale closures after a user switch.
 
-## Trace the service flow
+## Map RN behavior to the native checklist
 
 1. On cold launch await `checkAndRestoreTracking()` before configuration. For this wrapper, iOS also runs the prerequisite even though it returns false. Avoid racing restore, configuration, account transitions and start or stop.
 2. On the idle path await `initAsleepConfig()` itself. A rejected configuration must not mark the SDK ready. Check repeated effects and concurrent joins, including a stale completion after logout.
