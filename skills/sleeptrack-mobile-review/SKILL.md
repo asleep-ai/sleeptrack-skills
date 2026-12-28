@@ -1,6 +1,6 @@
 ---
 name: sleeptrack-mobile-review
-description: Audit or debug an existing Asleep SleepTrack SDK integration in React Native (Expo or bare), Android or iOS. Use for code or PR reviews, lost recordings, silent audio, interrupted or duplicate sessions, cold restore, missing analysis and report readiness. Includes version-specific source checks and physical QA criteria.
+description: Audit Android and iOS SDK requirements first, including React Native wrapper implementations, their guides and consuming apps. Audit or debug an existing Asleep SleepTrack SDK integration in React Native (Expo or bare), Android or iOS. Use for code or PR reviews, lost recordings, silent audio, interrupted or duplicate sessions, cold restore, missing analysis and report readiness. Includes version-specific source checks and physical QA criteria.
 ---
 
 # Review a mobile SleepTrack integration
@@ -15,11 +15,20 @@ Start with a read-only review. For a PR, trace the changed paths into unchanged 
 
 | Target | Read |
 | --- | --- |
-| RN, Expo or a hybrid host | [React Native](references/react-native.md) **and** each underlying target below. Include native host flows that can also start or stop. |
+| RN wrapper itself, Expo or a hybrid host | [React Native](references/react-native.md) **and** each underlying target below. Include native host flows that can also start or stop. |
 | Android | [Android](references/android.md) |
 | iOS | [iOS](references/ios.md) |
 
-Treat matching public API documentation as the contract, resolved implementation as evidence of behavior and samples as examples. Label local product policies separately. If evidence conflicts, show the discrepancy and a discriminating test. Private discussions can suggest scenarios but cannot establish a public SDK requirement.
+For each OS, establish native obligations from the matching official Android or iOS documentation and release notes. Verify behavior in the resolved native source or binary. Samples illustrate choices. RN code and RN documentation are review targets, never authority for a native requirement. If documentation and implementation conflict, report both and the test that distinguishes them. Private discussions cannot establish requirements. Keep private evidence and internal paths out of public deliverables.
+
+Review in dependency order, even when only an app was supplied:
+1. Identify the native owner, API family, required call order, success and failure callbacks and session lifetime.
+2. Trace the wrapper in both directions against that contract, then compare its guide with actual behavior. For a wrapper-only audit, distinguish SDK-owned responsibilities from host obligations. Compare released code with the requested revision when they differ.
+3. For each app reconcile its actual dependency and patches, then audit host calls and effects. Reuse bridge evidence only for matching paths. Show whether each inherited issue is exposed, mitigated or unverified.
+
+## Audit required calls first
+
+Before looking for broader defects, complete the [API checklist](references/api-checklist.md) for every target. For a full integration review, cover every row, including unmet and inapplicable conditions. For a narrow incident or diff, identify the subset and never label it a full audit. Follow each selected platform guide for version-specific additions.
 
 ## Trace one recording
 
@@ -36,7 +45,7 @@ Find the actual entry points (button, alarm, notification or deep link), session
 
 Use the smallest relevant tests. For a static review, propose device scenarios only for unproven behavior. When authorized, use a controlled TEST account and non-private audio, respect the time limit, confirm idle before starting, and stop only the test recording. Verify microphone and service cleanup. Correlate redacted session fingerprints and timestamps across app, native and server evidence where available.
 
-Return findings first, ranked by user impact. For each include **trigger → observed code path → consequence**, file:line, SDK version and public source, confidence, smallest correction and regression test. Identify recommendations separately from violated contracts. Then summarize coverage:
+Lead with the API matrix and required failures, missing calls and unverified items by target. Then rank additional findings by user impact. For each include **trigger → observed code path → consequence**, file:line, SDK version and public source, confidence, smallest correction and regression test. Identify recommendations separately from violated contracts. Then summarize coverage:
 
 | Scenario and target | Expected invariant | Evidence | Verdict |
 | --- | --- | --- | --- |

@@ -10,7 +10,7 @@ Skills marketplace for [Asleep](https://docs-en.asleep.ai) sleep tracking API in
 | `sleeptrack-api` | REST API endpoints, webhooks, response schemas |
 | `sleeptrack-android` | Android SDK API surface, permissions, lifecycle |
 | `sleeptrack-ios` | iOS SDK API surface, delegates, background audio |
-| [`sleeptrack-mobile-review`](skills/sleeptrack-mobile-review/SKILL.md) | Audit an existing Asleep SDK integration in React Native, Android or iOS against its resolved versions. |
+| [`sleeptrack-mobile-review`](skills/sleeptrack-mobile-review/SKILL.md) | Audit native Android and iOS contracts first, then check the React Native wrapper, its guide and each host app separately. |
 
 ## Install
 
