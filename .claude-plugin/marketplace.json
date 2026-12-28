@@ -6,20 +6,21 @@
   },
   "metadata": {
     "description": "Skills marketplace for Asleep API integration - sleep tracking, user management, and analytics",
-    "version": "2.0.1"
+    "version": "2.1.0"
   },
   "plugins": [
     {
       "name": "sleeptrack-skills",
-      "version": "2.0.1",
-      "description": "Collection of Asleep API integration skills covering foundation concepts, REST API, Android SDK, and iOS SDK",
+      "version": "2.1.0",
+      "description": "Collection of Asleep API integration skills covering foundation concepts, REST API, Android and iOS SDKs, and React Native and native integration reviews",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/sleeptrack-foundation",
         "./skills/sleeptrack-api",
         "./skills/sleeptrack-android",
-        "./skills/sleeptrack-ios"
+        "./skills/sleeptrack-ios",
+        "./skills/sleeptrack-mobile-review"
       ]
     }
   ]
